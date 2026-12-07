@@ -28,6 +28,7 @@ import CoopRanking from './components/CoopRanking';
 import PhysicalVoucherGenerator from './components/PhysicalVoucherGenerator';
 import OrdersDashboard from './components/OrdersDashboard';
 import GalleryPortal from './components/GalleryPortal';
+import ManagementReport from './components/ManagementReport';
 import { PROFIT_MARGIN, SYNC_POLLING_INTERVAL, TEN_PERCENT_COOPS, FOOD_COOPS, HISTORICAL_COMMISSIONS } from './constants';
 import { supabase } from './services/supabaseClient';
 import { analyzeSalesData } from './services/geminiService';
@@ -3490,7 +3491,17 @@ const App: React.FC = () => {
         )}
 
         {currentPortal === 'BOARD' && agentIdentity && (
-          <div className="space-y-8 animate-in fade-in duration-300">
+          <div className="space-y-12 animate-in fade-in duration-300">
+            {/* Comprehensive 6-Month Management Report */}
+            <ManagementReport
+              records={records}
+              farmFormsData={farmFormsData}
+              users={combinedUsers}
+              produceListings={produceListings}
+              dynamicClusters={dynamicClusters}
+              agentIdentity={agentIdentity}
+            />
+
             {/* Grand Totals Section */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                <div className="bg-slate-900 rounded-[2.5rem] p-10 text-white shadow-xl relative overflow-hidden">
@@ -3620,6 +3631,15 @@ const App: React.FC = () => {
 
         {currentPortal === 'SYSTEM' && isSystemDev && agentIdentity && (
           <div className="space-y-12 animate-in fade-in duration-300">
+            <ManagementReport
+              records={records}
+              farmFormsData={farmFormsData}
+              users={combinedUsers}
+              produceListings={produceListings}
+              dynamicClusters={dynamicClusters}
+              agentIdentity={agentIdentity}
+            />
+
             <div className="bg-white p-10 rounded-[2.5rem] border border-slate-200 shadow-xl">
               <h3 className="text-sm font-black text-black uppercase tracking-tighter border-l-4 border-blue-500 pl-4 mb-6">Food Coop Management</h3>
               <div className="flex flex-col md:flex-row gap-4">
