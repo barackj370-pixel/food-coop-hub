@@ -29,6 +29,7 @@ import PhysicalVoucherGenerator from './components/PhysicalVoucherGenerator';
 import OrdersDashboard from './components/OrdersDashboard';
 import GalleryPortal from './components/GalleryPortal';
 import ManagementReport from './components/ManagementReport';
+import { AgroecologicalCropCalendar } from './components/AgroecologicalCropCalendar';
 import { PROFIT_MARGIN, SYNC_POLLING_INTERVAL, TEN_PERCENT_COOPS, FOOD_COOPS, HISTORICAL_COMMISSIONS } from './constants';
 import { supabase } from './services/supabaseClient';
 import { analyzeSalesData } from './services/geminiService';
@@ -43,7 +44,7 @@ import {
 } from './services/supabaseService';
 import { getEnv } from './services/env';
 
-type PortalType = 'MARKET' | 'FINANCE' | 'AUDIT' | 'BOARD' | 'SYSTEM' | 'HOME' | 'ABOUT' | 'CONTACT' | 'LOGIN' | 'NEWS' | 'INVITE' | 'FORUM' | 'WEATHER' | 'FORMS' | 'PRODUCTS' | 'FARM_DATA' | 'MY_FARM' | 'HOMESTEAD' | 'TABLE_BANKING' | 'VOUCHERS' | 'FOOD_BANK_VOUCHERS' | 'YOUTH_ASSESSMENT_LOG' | 'COOP_RANKING' | 'GALLERY';
+type PortalType = 'MARKET' | 'FINANCE' | 'AUDIT' | 'BOARD' | 'SYSTEM' | 'HOME' | 'ABOUT' | 'CONTACT' | 'LOGIN' | 'NEWS' | 'INVITE' | 'FORUM' | 'WEATHER' | 'FORMS' | 'PRODUCTS' | 'FARM_DATA' | 'MY_FARM' | 'HOMESTEAD' | 'TABLE_BANKING' | 'VOUCHERS' | 'FOOD_BANK_VOUCHERS' | 'COOP_RANKING' | 'GALLERY' | 'CROP_CALENDAR';
 type MarketView = 'SALES' | 'SUPPLIER';
 
 
@@ -1072,7 +1073,7 @@ const App: React.FC = () => {
     let path = window.location.pathname.split('/')[1] || '';
     if (!path) return 'HOME';
     path = path.toUpperCase();
-    const validPortals: PortalType[] = ['MARKET', 'FINANCE', 'AUDIT', 'BOARD', 'SYSTEM', 'HOME', 'ABOUT', 'CONTACT', 'LOGIN', 'NEWS', 'INVITE', 'FORUM', 'WEATHER', 'PRODUCTS', 'FORMS', 'FARM_DATA', 'MY_FARM', 'HOMESTEAD', 'TABLE_BANKING', 'VOUCHERS', 'FOOD_BANK_VOUCHERS', 'YOUTH_ASSESSMENT_LOG', 'COOP_RANKING', 'GALLERY'];
+    const validPortals: PortalType[] = ['MARKET', 'FINANCE', 'AUDIT', 'BOARD', 'SYSTEM', 'HOME', 'ABOUT', 'CONTACT', 'LOGIN', 'NEWS', 'INVITE', 'FORUM', 'WEATHER', 'PRODUCTS', 'FORMS', 'FARM_DATA', 'MY_FARM', 'HOMESTEAD', 'TABLE_BANKING', 'VOUCHERS', 'FOOD_BANK_VOUCHERS', 'COOP_RANKING', 'GALLERY'];
     return validPortals.includes(path as PortalType) ? (path as PortalType) : 'HOME';
   });
 
@@ -1084,7 +1085,7 @@ const App: React.FC = () => {
         return;
       }
       path = path.toUpperCase();
-      const validPortals: PortalType[] = ['MARKET', 'FINANCE', 'AUDIT', 'BOARD', 'SYSTEM', 'HOME', 'ABOUT', 'CONTACT', 'LOGIN', 'NEWS', 'INVITE', 'FORUM', 'WEATHER', 'PRODUCTS', 'FORMS', 'FARM_DATA', 'MY_FARM', 'HOMESTEAD', 'TABLE_BANKING', 'VOUCHERS', 'FOOD_BANK_VOUCHERS', 'YOUTH_ASSESSMENT_LOG', 'COOP_RANKING', 'GALLERY'];
+      const validPortals: PortalType[] = ['MARKET', 'FINANCE', 'AUDIT', 'BOARD', 'SYSTEM', 'HOME', 'ABOUT', 'CONTACT', 'LOGIN', 'NEWS', 'INVITE', 'FORUM', 'WEATHER', 'PRODUCTS', 'FORMS', 'FARM_DATA', 'MY_FARM', 'HOMESTEAD', 'TABLE_BANKING', 'VOUCHERS', 'FOOD_BANK_VOUCHERS', 'COOP_RANKING', 'GALLERY'];
       if (validPortals.includes(path as PortalType)) {
         setCurrentPortal(path as PortalType);
       } else {
@@ -3591,6 +3592,16 @@ const App: React.FC = () => {
             onDeleteItem={handleDeleteGalleryItem}
             onNavigateLogin={() => navigateToPortal('LOGIN')}
           />
+        )}
+
+        {currentPortal === 'CROP_CALENDAR' && (
+          <div className="container mx-auto px-4 py-8 animate-in fade-in duration-300">
+            <AgroecologicalCropCalendar 
+              agentIdentity={agentIdentity || { name: 'Guest Farmer', role: 'Farmer', cluster: 'Migori', phone: '' }} 
+              farmBaselines={farmBaselines} 
+              displayLogs={solidarityLogs} 
+            />
+          </div>
         )}
 
         {currentPortal === 'FARM_DATA' && agentIdentity && (

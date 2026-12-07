@@ -1,6 +1,6 @@
 {
   "name": "Food Coop Market",
-  "description": "A simple and efficient platform for agricultural cooperatives to manage sales records and leverage AI for market insights.",
+  "description": "Agroecological Crop Calendar Intelligence System and Food Coop Market platform for Kenyan small-scale farmers, peasant communities, and food cooperatives.",
   "requestFramePermissions": [
     "camera",
     "geolocation"

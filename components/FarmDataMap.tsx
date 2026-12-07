@@ -101,13 +101,11 @@ const getMarkerIcon = (farm: FarmFormsData) => {
     color = '#8b5cf6'; // Purple
   } else if (farm.formType === 'solidarity_men') {
     color = '#a855f7'; // Purple-ish
-  } else if (farm.formType === 'youth_assessment') {
-    color = '#f97316'; // Orange
   } else if (farm.formType === 'homestead') {
     color = '#2563eb'; // Blue (Verified Base)
   }
 
-  const icon = farm.formType === 'homestead' ? 'home' : farm.formType === 'youth_assessment' ? 'child' : 'leaf';
+  const icon = farm.formType === 'homestead' ? 'home' : 'leaf';
 
   return L.divIcon({
     className: 'custom-marker',
@@ -330,19 +328,7 @@ const FarmDataMap: React.FC<FarmDataMapProps> = ({ data, isSystemDev, users = []
           />
         </div>
 
-        {/* YOUTH ASSESSMENT (FORM C) */}
-        <div className="mb-12">
-          <h3 className="text-sm font-black text-emerald-700 uppercase tracking-widest flex items-center gap-2 mb-4">
-             <i className="fas fa-child"></i> National Youth Assessment (Form C)
-          </h3>
-          <RegistryTable 
-             items={data.filter(d => d.formType === 'youth_assessment')}
-             isSystemDev={isSystemDev}
-             handleDeleteRecord={handleDeleteRecord}
-             typeLabel="Youth Assessment"
-             users={users}
-          />
-        </div>
+
 
         {/* HOMESTEAD FARMER */}
         <div className="mb-4">

@@ -2,7 +2,6 @@ import html2pdf from 'html2pdf.js';
 import React, { useState, useEffect } from "react";
 import { supabase } from "../services/supabaseClient";
 import { AgentIdentity } from "../types";
-import YouthAssessmentLog from "./YouthAssessmentLog";
 import SolidarityAttendanceLog from "./SolidarityAttendanceLog";
 
 
@@ -741,15 +740,6 @@ const FarmForms: React.FC<FarmFormsProps> = ({
             className={`px-6 py-3 rounded-2xl font-black text-[11px] uppercase tracking-widest transition-all ${activeForm === "homestead" ? "bg-emerald-600 text-white shadow-lg" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
           >
             Homestead Farmer (Form B)
-          </button>
-          <button
-            onClick={() => {
-              setActiveForm("youth_assessment");
-              resetCustomForm();
-            }}
-            className={`px-6 py-3 rounded-2xl font-black text-[11px] uppercase tracking-widest transition-all ${activeForm === "youth_assessment" ? "bg-emerald-600 text-white shadow-lg" : "bg-slate-100 text-slate-600 hover:bg-slate-200"}`}
-          >
-            Youth Assessment (Form C)
           </button>
         </div>
 
@@ -2014,11 +2004,6 @@ const FarmForms: React.FC<FarmFormsProps> = ({
             {isSubmitting ? "Submitting..." : "Submit Form"}
           </button>
         </form>
-        {activeForm === "youth_assessment" && (
-          <div className="mt-12 border-t border-slate-200 pt-12">
-            <YouthAssessmentLog data={farmFormsData} isSystemDev={isSystemDev} agentIdentity={agentIdentity} />
-          </div>
-        )}
         {(activeForm === "solidarity" || activeForm === "solidarity_men") && (
           <div className="mt-12 border-t border-slate-200 pt-12">
             <SolidarityAttendanceLog data={farmFormsData} agentIdentity={agentIdentity} dynamicClusters={dynamicClusters} />
